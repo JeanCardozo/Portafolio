@@ -7,7 +7,7 @@ import { ids, personNode } from '../data/schema';
 const usd = (n: number) => n.toLocaleString('es-CO');
 const weeks = (d: [number, number]) => (d[1] <= 15 ? `${d[0]} a ${d[1]} días hábiles` : `${Math.round(d[0] / 5)} a ${Math.round(d[1] / 5)} semanas`);
 const copFmt = offer.cop.toLocaleString('es-CO');
-const title = 'Sitios web que traen clientes por WhatsApp · JeanCRG';
+const title = 'Sitios web para conectar con clientes por WhatsApp · JeanCRG';
 const description = 'Desarrollador full-stack en Ibagué. Sitios web con SEO local, tiendas, asistentes de WhatsApp con IA y software a la medida. 50+ clientes nuevos en dos casos.';
 const base = Astro.site!.href.replace(/\/$/, '');
 const schema = [
@@ -52,7 +52,7 @@ const schema = [
     <div class="wrap hero-grid">
       <div>
         <h1>{offer.name}: ${copFmt} COP, listo en {offer.days} días hábiles.</h1>
-        <p class="lede">Mis dos últimos sitios, Tecni Center y La Tertulia, sumaron más de 50 clientes nuevos en sus primeras semanas en línea. Te construyo lo mismo: una página rápida con SEO local que lleva a quien te busca en Google directo a tu WhatsApp. Precio cerrado: {offer.upfront}% para empezar y {100 - offer.upfront}% al entregar. El plazo corre desde que tengo tus textos, fotos y el anticipo.</p>
+        <p class="lede">Mis dos últimos sitios, Tecni Center y La Tertulia, sumaron más de 50 clientes nuevos en sus primeras semanas en línea. Para tu negocio construyo una página rápida con SEO local y contacto directo por WhatsApp. Los resultados dependen de cada negocio. Precio cerrado: {offer.upfront}% para empezar y {100 - offer.upfront}% al entregar. El plazo corre desde que tengo tus textos, fotos y el anticipo.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href={waLink(`Hola Jean, quiero el ${offer.name.toLowerCase()} por $${copFmt} COP en ${offer.days} días hábiles. Mi negocio es:`)} data-track="wa_hero">Quiero mi sitio por WhatsApp</a>
           <a class="btn btn-ghost" href="#casos">Ver trabajos reales</a>
@@ -291,7 +291,7 @@ const schema = [
       <div>
         <p>Soy desarrollador full-stack y me hago responsable del resultado, no solo de la entrega: por eso te muestro números medidos y casos reales. Trabajo con React, Next.js, Astro, Node, TypeScript y Supabase, y conecto WhatsApp con IA usando n8n.</p>
         <p>Antes trabajé en una distribuidora ferretera con más de 100 aliados y en TurriSystem, donde desarrollé un microservicio que soportó 900 usuarios al tiempo. Hoy construyo Fresko con mi socio en NativaSoft y atiendo proyectos propios de sitios y asistentes.</p>
-        <p>Estudio Ingeniería de Sistemas y aprendo cada semana. Si tu proyecto necesita algo que todavía no he hecho, te lo digo desde la primera llamada.</p>
+        <p>Terminé los estudios de Ingeniería de Sistemas; tengo pendiente presentar Saber Pro y recibir el título. Si tu proyecto necesita algo que todavía no he hecho, te lo digo desde la primera llamada.</p>
         <div class="recruit">
           <h3>Si revisas mi CV</h3>
           <p>Este portafolio es el que cito en mi hoja de vida. Aquí está lo que puedes comprobar:</p>
@@ -299,7 +299,7 @@ const schema = [
             <li>Dos sitios reales en línea con SEO aplicado: <a href="https://tecnicenter.netlify.app" rel="noopener">TecniCenter</a> y <a href="https://la-tertulia-cafe.vercel.app" rel="noopener">La Tertulia</a>.</li>
             <li>Código de TecniCenter en <a href={`${site.github}/TecniCenter`} rel="noopener">GitHub</a>.</li>
             <li>Stack: React, Next.js, Astro, Node, TypeScript, PostgreSQL, Supabase, n8n y WhatsApp Cloud API.</li>
-            <li>Busco contratos remotos en desarrollo web e integración de IA.</li>
+            <li>Disponible para oportunidades de soporte técnico y de aplicaciones en Ibagué o en remoto, además de proyectos de desarrollo web e integraciones.</li>
           </ul>
         </div>
         <p style="margin-top:1.2rem"><a class="ui" href={site.linkedin} rel="me noopener">Ver mi LinkedIn</a> · <a class="ui" href={site.github} rel="me noopener">GitHub</a></p>
