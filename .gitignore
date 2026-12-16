@@ -4,10 +4,8 @@ dist/
 .astro/
 
 # local tooling state
-.netlify/
 .vercel/
-.env
-.env.*
+.env*
 !.env.example
 *.log
 .DS_Store

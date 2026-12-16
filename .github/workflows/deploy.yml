@@ -1,14 +1,20 @@
 name: Deploy
 
 # Deploys on every push to main and once a day, so prices follow the official TRM without manual work.
-# Requires a project-scoped VERCEL_TOKEN secret and VERCEL_ORG_ID, VERCEL_PROJECT_ID,
-# and VERCEL_SITE_URL variables in the production environment.
+# Requires VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID, and VERCEL_SITE_URL
+# secrets in the production environment.
 on:
   push:
     branches: [main]
   schedule:
     - cron: "10 11 * * *" # 06:10 in Bogota (UTC-5)
   workflow_dispatch:
+    inputs:
+      retire_netlify:
+        description: Delete the old Netlify site after Vercel passes its live checks
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -25,9 +31,9 @@ jobs:
     environment: production
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
-      SITE_URL: ${{ vars.VERCEL_SITE_URL }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      SITE_URL: ${{ secrets.VERCEL_SITE_URL }}
     steps:
       - name: Check deploy credentials
         run: |
@@ -67,3 +73,34 @@ jobs:
           printf '%s\n' "$headers" | grep -qi '^strict-transport-security:'
           printf '%s\n' "$headers" | grep -qi '^x-content-type-options:'
           printf '%s\n' "$headers" | grep -qi '^x-frame-options:'
+      - name: Retire Netlify only after Vercel is verified
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.retire_netlify }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::error::Netlify credentials are missing; refusing to delete an unverified site."
+            exit 1
+          fi
+          site="$(curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")"
+          printf '%s' "$site" | jq -e --arg id "$NETLIFY_SITE_ID" \
+            '.id == $id and ((.domain_aliases // []) | index("jeancrg.netlify.app") != null or .ssl_url == "https://jeancrg.netlify.app")' >/dev/null
+          delete_status="$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' \
+            --request DELETE \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")"
+          if [ "$delete_status" != "204" ]; then
+            echo "::error::Netlify site deletion returned HTTP $delete_status."
+            exit 1
+          fi
+          readback_status="$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")"
+          if [ "$readback_status" != "404" ]; then
+            echo "::error::Netlify deletion could not be confirmed (HTTP $readback_status)."
+            exit 1
+          fi
+          echo "Netlify site deletion confirmed."
