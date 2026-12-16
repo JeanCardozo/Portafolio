@@ -1,13 +1,20 @@
 name: Deploy
 
 # Deploys on every push to main and once a day, so prices follow the official TRM without manual work.
-# Needs the NETLIFY_AUTH_TOKEN secret and the NETLIFY_SITE_ID variable; without the token the job exits cleanly.
+# Requires VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID, and VERCEL_SITE_URL
+# secrets in the production environment.
 on:
   push:
     branches: [main]
   schedule:
     - cron: "10 11 * * *" # 06:10 in Bogota (UTC-5)
   workflow_dispatch:
+    inputs:
+      retire_netlify:
+        description: Delete the old Netlify site after Vercel passes its live checks
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -20,31 +27,80 @@ jobs:
   deploy:
     name: deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment: production
     env:
-      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
-      SITE_URL: https://jeancrg.netlify.app
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      SITE_URL: ${{ secrets.VERCEL_SITE_URL }}
     steps:
       - name: Check deploy credentials
-        id: creds
         run: |
-          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::notice::Deploy skipped: NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not set."; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.creds.outputs.ok == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ] || [ -z "$SITE_URL" ]; then
+            echo "::error::Configure VERCEL_TOKEN and the VERCEL_ORG_ID, VERCEL_PROJECT_ID, and VERCEL_SITE_URL production environment values."
+            exit 1
+          fi
+          case "$SITE_URL" in
+            https://*) ;;
+            *) echo "::error::VERCEL_SITE_URL must be an HTTPS origin."; exit 1 ;;
+          esac
+          case "$SITE_URL" in
+            */) echo "::error::VERCEL_SITE_URL must not end with a slash."; exit 1 ;;
+          esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: steps.creds.outputs.ok == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
-      - if: steps.creds.outputs.ok == 'true'
-        run: npm ci --ignore-scripts
-      - if: steps.creds.outputs.ok == 'true'
-        run: npm test
-      - if: steps.creds.outputs.ok == 'true'
-        run: npm run build
-      - if: steps.creds.outputs.ok == 'true'
-        run: npx --yes netlify-cli@27.20.1 deploy --prod --dir=dist --no-build
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm install --global vercel@69.2.0
+      - run: vercel pull --yes --environment=production
+      - run: vercel build --prod
+      - run: vercel deploy --prebuilt --prod --yes
+      - name: Verify production site, SEO, and headers
+        run: |
+          html="$(curl --fail --silent --show-error --max-time 20 "$SITE_URL/")"
+          printf '%s' "$html" | grep -Fq "<link rel=\"canonical\" href=\"$SITE_URL/\""
+          curl --fail --silent --show-error --max-time 20 "$SITE_URL/robots.txt" | grep -Fq "Sitemap: $SITE_URL/sitemap-index.xml"
+          curl --fail --silent --show-error --max-time 20 "$SITE_URL/sitemap-index.xml" | grep -Fq "$SITE_URL/"
+          curl --fail --silent --show-error --max-time 20 "$SITE_URL/CV_JeanCardozo.pdf" -o /dev/null
+          headers="$(curl --fail --silent --show-error --head --max-time 20 "$SITE_URL/")"
+          printf '%s\n' "$headers" | grep -qi '^content-security-policy:'
+          printf '%s\n' "$headers" | grep -qi '^strict-transport-security:'
+          printf '%s\n' "$headers" | grep -qi '^x-content-type-options:'
+          printf '%s\n' "$headers" | grep -qi '^x-frame-options:'
+      - name: Retire Netlify only after Vercel is verified
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.retire_netlify }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::error::Netlify credentials are missing; refusing to delete an unverified site."
+            exit 1
+          fi
+          site="$(curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")"
+          printf '%s' "$site" | jq -e --arg id "$NETLIFY_SITE_ID" \
+            '.id == $id and ((.domain_aliases // []) | index("jeancrg.netlify.app") != null or .ssl_url == "https://jeancrg.netlify.app")' >/dev/null
+          delete_status="$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' \
+            --request DELETE \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")"
+          if [ "$delete_status" != "204" ]; then
+            echo "::error::Netlify site deletion returned HTTP $delete_status."
+            exit 1
+          fi
+          readback_status="$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")"
+          if [ "$readback_status" != "404" ]; then
+            echo "::error::Netlify deletion could not be confirmed (HTTP $readback_status)."
+            exit 1
+          fi
+          echo "Netlify site deletion confirmed."

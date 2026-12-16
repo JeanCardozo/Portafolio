@@ -1,6 +1,6 @@
 # Security policy
 
-This repository is the source of a static portfolio site (https://jeancrg.netlify.app). It has no database, no user accounts and no forms, and it stores no personal data.
+This repository is the source of a static portfolio site (https://jeancrg.vercel.app). It has no database, no user accounts and no forms, and it stores no personal data.
 
 ## Reporting a vulnerability
 
@@ -13,7 +13,7 @@ I aim to acknowledge reports within 3 business days and to give a first assessme
 
 ## Scope
 
-In scope: the site at jeancrg.netlify.app and the code in this repository (XSS, injection, insecure headers, exposed secrets, supply-chain issues in dependencies or workflows).
+In scope: the site at jeancrg.vercel.app and the code in this repository (XSS, injection, insecure headers, exposed secrets, supply-chain issues in dependencies or workflows).
 
 Out of scope: denial of service, social engineering, findings on third-party sites linked as case studies (report those to their owners), and automated scanner output without a demonstrated impact.
 

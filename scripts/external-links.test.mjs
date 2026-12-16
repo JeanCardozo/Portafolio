@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { externalize } from './external-links.mjs';
 
-const SITE = 'https://jeancrg.netlify.app';
+const SITE = 'https://jeancrg.vercel.app';
 
 test('external links open in a new tab with noopener noreferrer and a screen-reader hint', () => {
   const out = externalize('<a class="btn" href="https://wa.me/57301?text=Hola" data-track="x">Escribir</a>', SITE);

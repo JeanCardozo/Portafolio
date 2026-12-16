@@ -22,7 +22,7 @@ function htmlFiles(dir) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const siteUrl = process.env.SITE_URL ?? 'https://jeancrg.netlify.app';
+  const siteUrl = process.env.SITE_URL ?? 'https://jeancrg.vercel.app';
   let changed = 0;
   for (const f of htmlFiles(new URL('../dist', import.meta.url).pathname)) {
     const before = readFileSync(f, 'utf8');

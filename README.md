@@ -6,7 +6,7 @@
 
 Desarrollador full-stack en Ibagué, Colombia. Diseño y programo **sitios web con SEO local, tiendas en línea, asistentes de WhatsApp con IA y software a la medida** para negocios que quieren que los encuentren en Google y los atiendan por WhatsApp.
 
-Este repositorio es el código de mi portafolio: **https://jeancrg.netlify.app**. Está publicado para que puedas revisar cómo trabajo antes de contratarme.
+Este repositorio es el código de mi portafolio: **https://jeancrg.vercel.app**. Está publicado para que puedas revisar cómo trabajo antes de contratarme.
 
 [![CI](https://github.com/JeanCardozo/Portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/JeanCardozo/Portafolio/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/JeanCardozo/Portafolio/actions/workflows/codeql.yml/badge.svg)](https://github.com/JeanCardozo/Portafolio/actions/workflows/codeql.yml)
@@ -22,7 +22,7 @@ Este repositorio es el código de mi portafolio: **https://jeancrg.netlify.app**
 | Asistente de WhatsApp con IA | Responde, toma datos y pasa a una persona cuando hace falta | 450 |
 | Software a la medida | Aplicaciones web o móviles, paneles de administración e integraciones | 3.000 |
 
-Los precios son de referencia y están en dólares; el precio final es cerrado y por escrito. Puedes calcular el tuyo en el [cotizador del sitio](https://jeancrg.netlify.app/#cotizador).
+Los precios son de referencia y están en dólares; el precio final es cerrado y por escrito. Puedes calcular el tuyo en el [cotizador del sitio](https://jeancrg.vercel.app/#cotizador).
 
 ## Trabajo real
 
@@ -60,11 +60,11 @@ Este código es público, así que está protegido como si lo fuera todo:
 - Acciones de GitHub fijadas por SHA de commit y permisos mínimos para los tokens.
 - Rama `main` protegida: sin *force push*, sin borrado, historial lineal y checks obligatorios.
 - Sin secretos en el repositorio ni en su historial; el sitio no tiene formularios, cuentas ni cookies.
-- Política de reporte: [SECURITY.md](SECURITY.md) y [`/.well-known/security.txt`](https://jeancrg.netlify.app/.well-known/security.txt).
+- Política de reporte: [SECURITY.md](SECURITY.md) y [`/.well-known/security.txt`](https://jeancrg.vercel.app/.well-known/security.txt).
 
 ## Stack de este sitio
 
-Astro 7 (sitio estático), TypeScript, CSS propio, tipografías autoalojadas, Netlify. Puntajes de Lighthouse medidos en el build local: 100 en rendimiento, accesibilidad, buenas prácticas y SEO.
+Astro 7 (sitio estático), TypeScript, CSS propio, tipografías autoalojadas, Vercel. Puntajes de Lighthouse medidos en el build local: 100 en rendimiento, accesibilidad, buenas prácticas y SEO.
 
 ```bash
 npm install
@@ -84,4 +84,4 @@ El código se publica como muestra de portafolio. Los textos, la marca, el logo,
 
 I'm Jean Cardozo, a full-stack developer in Ibagué, Colombia. I build **fast websites with local SEO, online stores, WhatsApp AI assistants and custom software** (React, Next.js, Astro, Node, TypeScript, Supabase, n8n, WhatsApp Cloud API). Available for remote contracts.
 
-This repository is the source of my portfolio at https://jeancrg.netlify.app. It is built with Astro as a static site, scored 100/100 on Lighthouse (performance, accessibility, best practices, SEO) in a local build, and is protected with secret scanning, push protection, Dependabot, CodeQL, gitleaks, pinned actions and a protected `main` branch. See [SECURITY.md](SECURITY.md) to report an issue. Contact: [LinkedIn](https://www.linkedin.com/in/jeancardozo/) · jean.cardozo.ramirez.23@gmail.com.
+This repository is the source of my portfolio at https://jeancrg.vercel.app. It is built with Astro as a static site, scored 100/100 on Lighthouse (performance, accessibility, best practices, SEO) in a local build, and is protected with secret scanning, push protection, Dependabot, CodeQL, gitleaks, pinned actions and a protected `main` branch. See [SECURITY.md](SECURITY.md) to report an issue. Contact: [LinkedIn](https://www.linkedin.com/in/jeancardozo/) · jean.cardozo.ramirez.23@gmail.com.
