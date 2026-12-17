@@ -13,6 +13,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 const english = path.startsWith('/en/');
 const pair = languagePairs.find(({ en, es }) => en === path || es === path);
 const languageLink = english ? (pair?.es ?? '/') : (pair?.en ?? '/en/');
+const languageLabel = english ? (pair ? 'Español' : 'Inicio en español') : (pair ? 'English' : 'English home');
 const contactLink = english ? '/en/contact/' : waLink('Hola Jean, vi tu portafolio y quiero cotizar.');
 ---
 <!doctype html>
@@ -20,6 +21,25 @@ const contactLink = english ? '/en/contact/' : waLink('Hola Jean, vi tu portafol
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {pair && <script is:inline>
+      (() => {
+        let savedLanguage;
+        try {
+          savedLanguage = localStorage.getItem('site-language');
+        } catch {
+          // Browser preferences still work when storage is unavailable.
+        }
+        const supported = (language) => language === 'en' || language === 'es';
+        const browserLanguage = [...navigator.languages, navigator.language]
+          .map((tag) => tag.toLowerCase().split('-')[0])
+          .find(supported);
+        const preferred = supported(savedLanguage) ? savedLanguage : browserLanguage;
+        const root = document.documentElement;
+        if (preferred && preferred !== root.lang.split('-')[0]) {
+          root.dataset.suggestLanguage = preferred;
+        }
+      })();
+    </script>}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -56,7 +76,8 @@ const contactLink = english ? '/en/contact/' : waLink('Hola Jean, vi tu portafol
         </a>
         {english ? <nav class="nav" aria-label="Main">
           <a href="/en/website-design/">Website design</a>
-          <a href="/en/work/tecni-center/">Selected work</a>
+          <a href="/en/#work">Selected work</a>
+          <a href="/en/how-i-work/">How I work</a>
         </nav> : <nav class="nav" aria-label="Principal">
           <a href="/#servicios">Servicios</a>
           <a href="/guias/">Guías</a>
@@ -65,13 +86,13 @@ const contactLink = english ? '/en/contact/' : waLink('Hola Jean, vi tu portafol
           <a href="/#sobre-mi">Sobre mí</a>
         </nav>}
         <div class="header-actions">
-          <a class="language-switch" href={languageLink} lang={english ? 'es' : 'en'} data-language={english ? 'es' : 'en'}>{english ? 'Español' : 'English'}</a>
+          <a class="language-switch" href={languageLink} lang={english ? 'es' : 'en'} data-language={english ? 'es' : 'en'}>{languageLabel}</a>
           <a class="btn btn-ghost header-contact" href={contactLink} data-track={english ? undefined : 'wa_header'}>{english ? 'Contact' : 'WhatsApp'}</a>
         </div>
       </div>
     </header>
-    {path === '/' && <aside class="language-notice ui" data-language-notice hidden>
-      <div class="wrap"><a href="/en/" lang="en" data-language="en">Prefer English? View the English site</a></div>
+    {pair && <aside class="language-notice ui" data-language-notice>
+      <div class="wrap"><a href={languageLink} lang={english ? 'es' : 'en'} data-language={english ? 'es' : 'en'}>{english ? '¿Prefieres español? Ver en español' : 'Prefer English? View in English'}</a></div>
     </aside>}
     <main id="contenido"><slot /></main>
     <footer class="site-footer">
@@ -79,6 +100,8 @@ const contactLink = english ? '/en/contact/' : waLink('Hola Jean, vi tu portafol
         {english ? <nav class="foot-links ui" aria-label="Services">
           <a href="/en/website-design/">Website design</a>
           <a href="/en/work/tecni-center/">Tecni Center case study</a>
+          <a href="/en/work/la-tertulia/">La Tertulia Café case study</a>
+          <a href="/en/how-i-work/">How I work</a>
           <a href="/en/contact/">Contact</a>
         </nav> : <nav class="foot-links ui" aria-label="Servicios">
           <a href="/servicios/paginas-web-ibague/">Páginas web en Ibagué</a>
@@ -116,16 +139,6 @@ const contactLink = english ? '/en/contact/' : waLink('Hola Jean, vi tu portafol
         });
       }
 
-      const notice = document.querySelector<HTMLElement>('[data-language-notice]');
-      if (notice) {
-        let preference;
-        try {
-          preference = localStorage.getItem('site-language');
-        } catch {
-          // Fall back to the browser language.
-        }
-        notice.hidden = (preference ?? navigator.language.toLowerCase().split('-')[0]) !== 'en';
-      }
     </script>
   </body>
 </html>

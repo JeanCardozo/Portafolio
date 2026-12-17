@@ -1,19 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { cases } from '../../data/cases';
-import { site } from '../../data/site';
+import { offer, site, waLink } from '../../data/site';
 
 export function getStaticPaths() {
   return [
     { params: { page: undefined }, props: { title: 'Web design for service businesses', description: 'Work directly with Jean Cardozo on a website that makes it easier for customers to request a quote.' } },
     { params: { page: 'website-design' }, props: { title: 'A website built around inquiries', description: 'A focused website package for established service businesses, available remotely from Colombia.' } },
     { params: { page: 'work/tecni-center' }, props: { title: 'Tecni Center: from Google listing to quote requests', description: 'How a TV repair shop in Colombia made it easier for customers to describe a fault and get in touch.' } },
-    { params: { page: 'contact' }, props: { title: 'Tell me about your project', description: 'Contact Jean Cardozo by email about a new website or redesign.' } },
+    { params: { page: 'work/la-tertulia' }, props: { title: 'La Tertulia Café: from chat messages to organized orders', description: 'A café and bakery in Colombia needed an online menu it could update and a simpler way to take WhatsApp orders.' } },
+    { params: { page: 'how-i-work' }, props: { title: 'How I work', description: 'Work directly with Jean Cardozo, with a written scope, clear payment terms, and ownership of your website.' } },
+    { params: { page: 'contact' }, props: { title: 'Tell me about your project', description: 'Contact Jean Cardozo by WhatsApp or email about a new website or redesign.' } },
   ];
 }
 const { title, description } = Astro.props;
 const { page } = Astro.params;
 const repair = cases.find(({ slug }) => slug === 'tecnicenter')!;
+const cafe = cases.find(({ slug }) => slug === 'la-tertulia')!;
+const whatsapp = waLink('Hi Jean, I’d like to talk about a website for my business.');
 const email = `mailto:${site.email}?subject=Website%20project&body=Hi%20Jean%2C%0A%0AMy%20business%3A%0ACurrent%20website%20(if%20any)%3A%0AWhat%20I%20would%20like%20to%20improve%3A`;
 ---
 <Base title={`${title} · Jean Cardozo`} description={description}>
@@ -26,20 +30,41 @@ const email = `mailto:${site.email}?subject=Website%20project&body=Hi%20Jean%2C%
           <p class="lede">I build clear, mobile-friendly websites for businesses that already sell and want a better way to turn visits into inquiries.</p>
           <div class="hero-cta">
             <a class="btn btn-gold" href="/en/contact/">Discuss your project</a>
-            <a class="btn btn-ghost" href="/en/work/tecni-center/">See a real project</a>
+            <a class="btn btn-ghost" href="#work">See selected work</a>
           </div>
           <p class="who">Work directly with me, remotely from Colombia.</p>
         </div>
         <figure class="hero-shots">
           <a href="/en/work/tecni-center/"><img src={repair.shot} width="1280" height="800" alt="Tecni Center’s website with its repair inquiry form" /></a>
+          <a href="/en/work/la-tertulia/"><img src={cafe.shot} width="1280" height="800" alt="La Tertulia Café’s online menu" /></a>
         </figure>
       </div>
     </section>
-    <section>
+    <section id="work">
+      <div class="wrap prose">
+        <h2>Selected work</h2>
+        <h3><a href="/en/work/tecni-center/">Tecni Center</a></h3>
+        <p>A TV repair shop can receive inquiries with the device, brand, and fault already filled in.</p>
+        <h3><a href="/en/work/la-tertulia/">La Tertulia Café</a></h3>
+        <p>A café can update its own menu and receive pickup or delivery orders with the details already filled in.</p>
+      </div>
+    </section>
+    <section class="sec-alt">
       <div class="wrap prose">
         <h2>A focused first website</h2>
         <p>One page, one clear way to get in touch, and the technical foundations for search. If you need a store, more pages, or an integration, we can scope that separately.</p>
         <p><a href="/en/website-design/">See what’s included</a></p>
+        <p><a href="/en/how-i-work/">See how the project works</a></p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap prose">
+        <h2>Tell me what customers need to do</h2>
+        <p>I’ll help you decide whether a focused website fits the way you take inquiries today.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href={whatsapp}>Message me on WhatsApp</a>
+          <a class="btn btn-ghost" href="/en/contact/">Other ways to get in touch</a>
+        </div>
       </div>
     </section>
   </> : <section class="hero">
@@ -57,7 +82,31 @@ const email = `mailto:${site.email}?subject=Website%20project&body=Hi%20Jean%2C%
         <h2>How we start</h2>
         <p>Tell me about your business and what you want customers to do. I’ll confirm the scope, price, currency, payment method, and delivery date in writing. The delivery window starts once I receive the agreed materials and deposit.</p>
         <p>Domain and hosting costs, copywriting, additional pages, stores, and automation are quoted separately. Search rankings and sales are not guaranteed.</p>
-        <p><a href="/en/work/tecni-center/">See how this worked for Tecni Center</a></p>
+        <h2>Common questions</h2>
+        <details><summary>Who owns the website?</summary><p>You do. I hand over the code and put the domain and accounts in your name, as agreed in the proposal.</p></details>
+        <details><summary>Can you build a store or add an integration?</summary><p>Yes. If the project needs a catalog, ordering, more pages, or automation, I’ll quote that scope separately.</p></details>
+        <p><a href="/en/how-i-work/">Review the process and warranty</a> · <a href="/en/#work">See completed projects</a></p>
+      </>}
+      {page === 'work/la-tertulia' && <>
+        <figure><img src={cafe.shot} width="1280" height="800" alt="La Tertulia Café’s website and online menu" /></figure>
+        <h2>The challenge</h2>
+        <p>La Tertulia is a café and bakery in Ibagué, Colombia. Its menu changes regularly, and customers were placing orders through individual messages. The owner needed a way to update menu items and prices without asking a developer.</p>
+        <h2>What I built</h2>
+        <p>Customers fill a cart, choose pickup or delivery, and can mark a delivery address on a map. The site prepares a WhatsApp message with the order and delivery details. The owner can edit products, prices, and photos from a private dashboard.</p>
+        <h2>What was measured</h2>
+        <p>The site scored {cafe.lighthouse.perf}/100 for performance in a simulated mobile Lighthouse test on November 23, 2026. This is a lab result; it does not measure orders or revenue.</p>
+        <p><a href={cafe.url} hreflang="es">View the live café website (Spanish)</a></p>
+      </>}
+      {page === 'how-i-work' && <>
+        <h2>From first conversation to handover</h2>
+        <ol>
+          <li>We discuss your customers, your current website if you have one, and the action you want visitors to take.</li>
+          <li>I send a proposal covering scope, exclusions, price, currency, payment method, and timing.</li>
+          <li>Work starts once I receive the agreed materials and deposit. You review the site before launch.</li>
+          <li>At handover, the site, code, and project accounts are yours under the agreed terms.</li>
+        </ol>
+        <h2>Payments and warranty</h2>
+        <p>My standard split is {offer.upfront}% to start and {100 - offer.upfront}% on delivery, unless we agree otherwise in writing. I correct defects reported within 30 days after delivery at no extra cost. Changes outside the agreed scope and third-party costs are quoted separately.</p>
       </>}
       {page === 'work/tecni-center' && <>
         <figure><img src={repair.shot} width="1280" height="800" alt="The Tecni Center website and its interactive repair form" /></figure>
@@ -71,7 +120,10 @@ const email = `mailto:${site.email}?subject=Website%20project&body=Hi%20Jean%2C%
       </>}
       {page === 'contact' && <p>Share your business name, your current site if you have one, and the inquiry you want customers to make. I’ll reply directly so we can decide whether the project is a fit.</p>}
       <div class="hero-cta">
-        <a class="btn btn-gold" href={page === 'contact' ? email : '/en/contact/'}>{page === 'contact' ? 'Email Jean about your project' : 'Discuss your project'}</a>
+        {page === 'contact' ? <>
+          <a class="btn btn-gold" href={whatsapp}>Message me on WhatsApp</a>
+          <a class="btn btn-ghost" href={email}>Email me about your project</a>
+        </> : <a class="btn btn-gold" href="/en/contact/">Discuss your project</a>}
       </div>
       {page === 'contact' && <p class="ui">{site.email}</p>}
     </div>
