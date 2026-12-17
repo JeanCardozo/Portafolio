@@ -20,7 +20,7 @@ const schema = [
     serviceType: s.name,
     areaServed: 'CO',
     provider: { '@type': 'ProfessionalService', name: `${site.brand} · ${site.name}`, url: base },
-    offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: s.from, highPrice: s.to },
+    ...(!isWebsite && { offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: s.from, highPrice: s.to } }),
   },
   {
     '@context': 'https://schema.org',
@@ -47,7 +47,7 @@ const schema = [
         <a class="btn btn-gold" href={waLink(s.wa)} data-track="wa_service">Cotizar por WhatsApp</a>
         <a class="btn btn-ghost" href={isWebsite ? '/#servicios' : '/#cotizador'}>{isWebsite ? 'Ver qué incluye el paquete' : 'Usar el cotizador'}</a>
       </div>
-      <p class="who ui">{isWebsite ? `Paquete en Colombia: $${usd(offer.cop)} COP · ${offer.days} días hábiles` : `Desde USD ${usd(s.from)} · ${s.timeline}`}</p>
+      <p class="who ui">{isWebsite ? `Paquete en Colombia: ref. $${usd(offer.cop)} COP · ${offer.days} días hábiles` : `Desde USD ${usd(s.from)} · ${s.timeline}`}</p>
     </div>
   </section>
 

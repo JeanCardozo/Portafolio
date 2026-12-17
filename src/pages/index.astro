@@ -58,7 +58,7 @@ const schema = [
           <a class="btn btn-gold" href={waLink('Hola Jean, quiero revisar si el paquete web encaja con mi negocio.')} data-track="wa_hero">Consultar por WhatsApp</a>
           <a class="btn btn-ghost" href="#casos">Ver trabajos reales</a>
         </div>
-        <p class="who"><a href="#servicios">Paquete en Colombia: ${copFmt} COP · {offer.days} días hábiles</a><br />Trabajo directamente contigo desde Colombia, también en remoto para otros países.</p>
+        <p class="who"><a href="#servicios">Paquete en Colombia: ref. ${copFmt} COP · {offer.days} días hábiles</a><br />Trabajo directamente contigo desde Colombia, también en remoto para otros países.</p>
       </div>
       <figure class="hero-shots" aria-label="Sitios publicados">
         <a href="/casos/tecnicenter/"><img src="/casos/tecnicenter-desktop.jpg" width="1280" height="800" alt="Sitio de Tecni Center, taller de TV en Ibagué" loading="lazy" /></a>
@@ -71,7 +71,7 @@ const schema = [
     <div class="wrap">
       <h2>Qué incluye el paquete web</h2>
       <p class="lede">Una página adaptada a móvil, un canal principal de contacto y SEO técnico inicial: títulos, descripción y sitemap.</p>
-      <p><strong>${copFmt} COP en Colombia</strong>, con el precio confirmado por escrito: {offer.upfront}% al iniciar y el resto al entregar. El plazo de {offer.days} días hábiles empieza al recibir textos, fotos y anticipo.</p>
+      <p><strong>Precio de referencia en Colombia: ${copFmt} COP.</strong> La propuesta confirma el total en COP antes de iniciar: {offer.upfront}% de ese total como anticipo y el resto al entregar. El plazo de {offer.days} días hábiles empieza al recibir textos, fotos y anticipo.</p>
       <p>Dominio, hosting, creación de contenido, tiendas y automatizaciones se cotizan aparte si los necesitas. Para proyectos internacionales, confirmo moneda, alcance y forma de pago en la propuesta.</p>
       <p><a href="/como-trabajo/">Ver el proceso, la propiedad del sitio y la garantía de 30 días</a></p>
       <details class="secondary-offers">
@@ -94,7 +94,7 @@ const schema = [
       <ul class="svc-links ui">
         {services.map((x) => <li><a href={`/servicios/${x.slug}/`}>{x.name}: detalle, preguntas y precios</a></li>)}
       </ul>
-      <p class="fx ui">Pesos calculados con la TRM oficial del Banco de la República vigente desde el {trm.date}: {usd(trm.cop)} COP por dólar. Pagas en pesos al cambio del día.</p>
+      <p class="fx ui">Equivalentes orientativos calculados con la TRM oficial del Banco de la República vigente desde el {trm.date}: {usd(trm.cop)} COP por dólar. La moneda y la forma de pago se confirman en la propuesta.</p>
       </details>
     </div>
   </section>
@@ -179,7 +179,8 @@ const schema = [
     <div class="wrap" style="max-width:44rem">
       <h2>¿Necesitas algo distinto? Calcula tu presupuesto</h2>
       <form class="quote" id="cotizador" aria-labelledby="q-title" novalidate>
-        <h2 id="q-title">Cotizador rápido</h2>
+        <h2 id="q-title">Cotizador de proyectos a medida</h2>
+        <p>Estos rangos dependen del alcance. Si te sirve una página con un canal de contacto, consulta el <a href="#servicios">paquete web en Colombia</a>.</p>
         <fieldset>
           <legend>1. ¿Qué necesitas?</legend>
           {tiers.map((t, i) => (
@@ -213,7 +214,6 @@ const schema = [
           <p id="cop"></p>
           <p id="eta"></p>
           <p id="monthly"></p>
-           <p>Este cálculo es para proyectos a medida. Si necesitas una sola página, consulta el <a href="#servicios">paquete web con alcance definido</a>.</p>
         </div>
         <a class="btn btn-gold" id="send" href={waLink('Hola Jean, quiero cotizar.')} data-track="wa_quote">Enviar esta cotización por WhatsApp</a>
       </form>
@@ -228,8 +228,8 @@ const schema = [
         <details><summary>¿El paquete garantiza aparecer primero en Google?</summary><p>No. La web se entrega con las bases técnicas para que Google pueda descubrirla y con un contacto claro para quien la visite. Las posiciones y las consultas dependen también de la demanda, la competencia y cómo atiendes a tus clientes.</p></details>
         <details><summary>¿De quién es el sitio cuando termine?</summary><p>Tuyo. El dominio, las cuentas y el código quedan a tu nombre, y lo dejamos escrito en la propuesta.</p></details>
         <details><summary>¿Y si la IA le dice algo incorrecto a mi cliente?</summary><p>El asistente solo responde con la información que tú le das, tiene un tope de mensajes por día y, cuando no sabe o el cliente lo pide, avisa a una persona. Revisas las conversaciones en un reporte semanal.</p></details>
-        <details><summary>¿Cuánto tarda?</summary><p>Un sitio simple, de 5 a 8 días hábiles. Uno corporativo, de 2 a 3 semanas. Una tienda, de 3 a 5; uno sofisticado, de 5 a 8, y el software a la medida, de 6 a 12 según alcance. El plazo empieza cuando tengo tus textos, fotos y el anticipo. Te doy la fecha por escrito antes de empezar.</p></details>
-        <details><summary>¿Cómo se paga?</summary><p>La mitad para empezar y la otra mitad al entregar. Nada de contratos largos. Si trabajas en pesos, se liquida al cambio del día del pago.</p></details>
+        <details><summary>¿Cuánto tarda?</summary><p>El paquete web toma {offer.days} días hábiles desde que recibo tus textos, fotos y el anticipo. Para otros proyectos, el plazo depende del alcance y lo confirmo por escrito.</p></details>
+        <details><summary>¿Cómo se paga?</summary><p>En el paquete de Colombia, confirmo el total en COP por escrito: {offer.upfront}% al iniciar y el resto al entregar. Para otros proyectos, la propuesta indica la moneda, los pagos y, si corresponde, el tipo de cambio aplicable.</p></details>
       </div>
     </div>
   </section>
