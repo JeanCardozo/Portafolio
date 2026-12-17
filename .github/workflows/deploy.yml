@@ -88,7 +88,7 @@ jobs:
             -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
             "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID")"
           printf '%s' "$site" | jq -e --arg id "$NETLIFY_SITE_ID" \
-            '.id == $id and ((.domain_aliases // []) | index("jeancrg.netlify.app") != null or .ssl_url == "https://jeancrg.netlify.app")' >/dev/null
+            '.id == $id and (((.domain_aliases // []) | index("jeancrg.netlify.app")) != null or .ssl_url == "https://jeancrg.netlify.app")' >/dev/null
           delete_status="$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' \
             --request DELETE \
             -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
