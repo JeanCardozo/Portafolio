@@ -16,9 +16,9 @@ const schema = [
 ];
 const lh = c.lighthouse;
 ---
-<Doc title={title} description={c.description} h1={`${c.name}: de una ficha de Google a un sitio que lleva clientes a WhatsApp`} crumb="Casos" updated="2026-11-23" schema={schema} cta={`Hola Jean, vi el caso de ${c.name} y quiero algo parecido para mi negocio.`}>
+<Doc title={title} description={c.description} h1={c.slug === 'tecnicenter' ? 'Tecni Center: de una ficha de Google a solicitudes de reparación por WhatsApp' : 'La Tertulia Café: pedidos por WhatsApp desde su propio catálogo'} crumb="Casos" updated="2026-11-23" schema={schema} cta={`Hola Jean, vi el caso de ${c.name} y quiero algo parecido para mi negocio.`}>
   <div class="answer">
-    <p><strong>El negocio:</strong> {c.business}. <strong>El resultado:</strong> sitio en línea con SEO local y Lighthouse de {lh.perf}/{lh.a11y}/{lh.bp}/{lh.seo}. Entre este sitio y el de {c.slug === 'tecnicenter' ? 'La Tertulia' : 'Tecni Center'} llegaron más de 50 clientes nuevos en las primeras semanas de operación digital.</p>
+    <p><strong>El negocio:</strong> {c.business}. <strong>El resultado:</strong> {c.slug === 'tecnicenter' ? 'Solicitudes de reparación con equipo, marca y falla en un mensaje de WhatsApp.' : 'Pedidos con productos, cantidades y modalidad de entrega listos para enviar por WhatsApp.'}</p>
   </div>
   <figure><img src={c.shot} width="1280" height="800" alt={c.alt} loading="lazy" /></figure>
   <p class="meta ui"><a href={c.url} rel="noopener">Ver el sitio en vivo</a>{c.repo && <> · <a href={c.repo} rel="noopener">Ver el código</a></>} · Stack: {c.stack.join(', ')}</p>
@@ -43,7 +43,7 @@ const lh = c.lighthouse;
     <div><b>{lh.seo}</b><span>SEO</span></div>
     <div><b>{lh.lcp}</b><span>Carga del contenido principal</span></div>
   </div>
-  <p class="note">Medido con Lighthouse el 23 de noviembre de 2026, perfil móvil con limitación simulada. Los puntajes de laboratorio no son datos de usuarios reales. El dato de clientes (más de 50 entre los dos sitios) lo verificó el autor con los dueños.</p>
+  <p class="note">Medido con Lighthouse el 23 de noviembre de 2026, perfil móvil con limitación simulada. Los puntajes de laboratorio no miden visitas, consultas ni ventas.</p>
 
   <h2>Lo que queda pendiente</h2>
   <ul>{c.pending.map((d) => <li>{d}</li>)}</ul>

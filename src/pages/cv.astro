@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Perfil profesional · Jean Cardozo" description="Experiencia, proyectos y hoja de vida de Jean Cardozo, desarrollador full-stack en Colombia.">
+  <section class="hero">
+    <div class="wrap prose">
+      <h1>Perfil profesional</h1>
+      <p class="lede">Soy Jean Cardozo, desarrollador full-stack en Ibagué, Colombia.</p>
+      <p>En TurriSystem desarrollé un microservicio de exámenes que soportó 900 usuarios simultáneos. Actualmente construyo Fresko con mi socio en NativaSoft.</p>
+      <p>Terminé los estudios de Ingeniería de Sistemas; tengo pendiente presentar Saber Pro y recibir el título.</p>
+      <p><a href="/casos/tecnicenter/">Tecni Center</a> y <a href="/casos/la-tertulia/">La Tertulia Café</a> son dos proyectos que puedes revisar en producción.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="/CV_JeanCardozo.pdf" download>Descargar CV (PDF)</a>
+        <a href={site.linkedin}>LinkedIn</a>
+        <a href={site.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>

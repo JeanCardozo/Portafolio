@@ -200,10 +200,19 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .site-header .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .15rem; }
 .site-header .btn-ghost { min-height: 44px; }
 .site-header .brand { min-height: 44px; }
-.stick-cta { display: none; }
-@media (max-width: 720px) {
-  .stick-cta { display: flex; position: fixed; inset: auto 0 60px 0; z-index: 30; justify-content: center; align-items: center; min-height: 52px; background: var(--gold); color: #0a0a0a; font-weight: 700; text-decoration: none; border-top: 2px solid #0a0a0a; }
-  body { padding-bottom: 112px; }
+.header-actions { display: flex; align-items: center; gap: .75rem; }
+.header-contact { padding: .5rem .65rem; }
+.language-switch { display: inline-flex; align-items: center; min-height: 44px; color: #f1ede2; font-size: .875rem; }
+.language-notice { background: var(--paper); padding-block: .6rem; }
+.hero .eyebrow { margin-bottom: .65rem; font-size: .875rem; }
+.hero-dark h1 em { color: #e4c464; }
+.hero-dark .who a { color: #f1ede2; }
+.secondary-offers { margin-top: 1.5rem; }
+.secondary-offers summary { cursor: pointer; min-height: 44px; padding-block: .5rem; }
+@media (max-width: 480px) {
+  .site-header .wrap { gap: .5rem; }
+  .site-header .brand img { width: 32px; height: 32px; }
+  .header-actions { gap: .5rem; }
 }
 
 /* v5: guides, case pages, trust pages */

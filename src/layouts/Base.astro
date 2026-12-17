@@ -3,25 +3,36 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/schibsted-grotesk';
 import '../styles/global.css';
 import { site, waLink } from '../data/site';
+import { languagePairs } from '../data/languages';
 
 interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; }
 const { title, description, schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const year = new Date().getFullYear();
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const english = path.startsWith('/en/');
+const pair = languagePairs.find(({ en, es }) => en === path || es === path);
+const languageLink = english ? (pair?.es ?? '/') : (pair?.en ?? '/en/');
+const contactLink = english ? '/en/contact/' : waLink('Hola Jean, vi tu portafolio y quiero cotizar.');
 ---
 <!doctype html>
-<html lang="es-CO">
+<html lang={english ? 'en' : 'es-CO'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {pair && !pair.es.includes('#') && <>
+      <link rel="alternate" hreflang="es" href={new URL(pair.es, Astro.site)} />
+      <link rel="alternate" hreflang="en" href={new URL(pair.en, Astro.site)} />
+      {path === '/' || path === '/en/' ? <link rel="alternate" hreflang="x-default" href={Astro.site} /> : null}
+    </>}
     <meta name="theme-color" content="#121212" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_CO" />
+    <meta property="og:locale" content={english ? 'en_US' : 'es_CO'} />
     <meta property="og:site_name" content={`${site.name} · ${site.brand}`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -29,35 +40,47 @@ const year = new Date().getFullYear();
     <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="JeanCRG: sitios web que traen clientes por WhatsApp" />
+    <meta property="og:image:alt" content={english ? 'JeanCRG web design portfolio' : 'JeanCRG: portafolio de diseño web'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content={noindex ? 'noindex' : 'index,follow,max-image-preview:large'} />
     {import.meta.env.PUBLIC_GSC_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GSC_VERIFICATION} />}
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <a class="skip" href="#contenido">{english ? 'Skip to content' : 'Saltar al contenido'}</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.brand}, inicio`}>
+        <a class="brand" href={english ? '/en/' : '/'} aria-label={`${site.brand}, ${english ? 'home' : 'inicio'}`}>
           <img src="/logo-mark.png" alt="" width="44" height="44" />
           {site.brand}
         </a>
-        <nav class="nav" aria-label="Principal">
+        {english ? <nav class="nav" aria-label="Main">
+          <a href="/en/website-design/">Website design</a>
+          <a href="/en/work/tecni-center/">Selected work</a>
+        </nav> : <nav class="nav" aria-label="Principal">
           <a href="/#servicios">Servicios</a>
           <a href="/guias/">Guías</a>
           <a href="/#casos">Casos</a>
           <a href="/#dudas">Dudas</a>
           <a href="/#sobre-mi">Sobre mí</a>
-        </nav>
-        <a class="btn btn-ghost" style="padding:.6rem 1rem" href={waLink('Hola Jean, vi tu portafolio y quiero cotizar.')} data-track="wa_header">WhatsApp</a>
+        </nav>}
+        <div class="header-actions">
+          <a class="language-switch" href={languageLink} lang={english ? 'es' : 'en'} data-language={english ? 'es' : 'en'}>{english ? 'Español' : 'English'}</a>
+          <a class="btn btn-ghost header-contact" href={contactLink} data-track={english ? undefined : 'wa_header'}>{english ? 'Contact' : 'WhatsApp'}</a>
+        </div>
       </div>
     </header>
+    {path === '/' && <aside class="language-notice ui" data-language-notice hidden>
+      <div class="wrap"><a href="/en/" lang="en" data-language="en">Prefer English? View the English site</a></div>
+    </aside>}
     <main id="contenido"><slot /></main>
-    <a class="stick-cta ui" href={waLink('Hola Jean, vi tu portafolio y quiero cotizar.')} data-track="wa_sticky">Cotizar por WhatsApp</a>
     <footer class="site-footer">
       <div class="wrap">
-        <nav class="foot-links ui" aria-label="Servicios">
+        {english ? <nav class="foot-links ui" aria-label="Services">
+          <a href="/en/website-design/">Website design</a>
+          <a href="/en/work/tecni-center/">Tecni Center case study</a>
+          <a href="/en/contact/">Contact</a>
+        </nav> : <nav class="foot-links ui" aria-label="Servicios">
           <a href="/servicios/paginas-web-ibague/">Páginas web en Ibagué</a>
           <a href="/servicios/tiendas-en-linea-colombia/">Tiendas en línea</a>
           <a href="/servicios/asistente-whatsapp-ia/">Asistente de WhatsApp con IA</a>
@@ -66,12 +89,13 @@ const year = new Date().getFullYear();
           <a href="/como-trabajo/">Cómo trabajo</a>
           <a href="/casos/tecnicenter/">Caso Tecni Center</a>
           <a href="/casos/la-tertulia/">Caso La Tertulia</a>
-        </nav>
+          <a href="/cv/">Perfil profesional</a>
+        </nav>}
         <span>© {year} {site.name} · {site.city}</span>
         <nav class="foot-links ui" aria-label="Legal">
-          <a href="/privacidad/">Tratamiento de datos</a>
-          <a href="/terminos/">Términos y condiciones</a>
-          <a href="/cookies/">Cookies</a>
+          <a href="/privacidad/">{english ? 'Privacy (Spanish)' : 'Tratamiento de datos'}</a>
+          <a href="/terminos/">{english ? 'Terms (Spanish)' : 'Términos y condiciones'}</a>
+          <a href="/cookies/">Cookies{english && ' (Spanish)'}</a>
         </nav>
         <span>
           <a href={site.linkedin} rel="me noopener">LinkedIn</a> ·
@@ -81,5 +105,27 @@ const year = new Date().getFullYear();
         </span>
       </div>
     </footer>
+    <script>
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-language]')) {
+        link.addEventListener('click', () => {
+          try {
+            localStorage.setItem('site-language', link.dataset.language ?? '');
+          } catch {
+            // The language link works even if storage is disabled.
+          }
+        });
+      }
+
+      const notice = document.querySelector<HTMLElement>('[data-language-notice]');
+      if (notice) {
+        let preference;
+        try {
+          preference = localStorage.getItem('site-language');
+        } catch {
+          // Fall back to the browser language.
+        }
+        notice.hidden = (preference ?? navigator.language.toLowerCase().split('-')[0]) !== 'en';
+      }
+    </script>
   </body>
 </html>

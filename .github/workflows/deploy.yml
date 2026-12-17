@@ -60,6 +60,9 @@ jobs:
         run: |
           html="$(curl --fail --silent --show-error --max-time 20 "$SITE_URL/")"
           printf '%s' "$html" | grep -Fq "<link rel=\"canonical\" href=\"$SITE_URL/\""
+          printf '%s' "$html" | grep -Fq "hreflang=\"en\" href=\"$SITE_URL/en/\""
+          english="$(curl --fail --silent --show-error --max-time 20 "$SITE_URL/en/")"
+          printf '%s' "$english" | grep -Fq "hreflang=\"es\" href=\"$SITE_URL/\""
           curl --fail --silent --show-error --max-time 20 "$SITE_URL/robots.txt" | grep -Fq "Sitemap: $SITE_URL/sitemap-index.xml"
           curl --fail --silent --show-error --max-time 20 "$SITE_URL/sitemap-index.xml" | grep -Fq "$SITE_URL/"
           curl --fail --silent --show-error --max-time 20 "$SITE_URL/CV_JeanCardozo.pdf" -o /dev/null

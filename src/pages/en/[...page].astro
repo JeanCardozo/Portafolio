@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cases } from '../../data/cases';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return [
+    { params: { page: undefined }, props: { title: 'Web design for service businesses', description: 'Work directly with Jean Cardozo on a website that makes it easier for customers to request a quote.' } },
+    { params: { page: 'website-design' }, props: { title: 'A website built around inquiries', description: 'A focused website package for established service businesses, available remotely from Colombia.' } },
+    { params: { page: 'work/tecni-center' }, props: { title: 'Tecni Center: from Google listing to quote requests', description: 'How a TV repair shop in Colombia made it easier for customers to describe a fault and get in touch.' } },
+    { params: { page: 'contact' }, props: { title: 'Tell me about your project', description: 'Contact Jean Cardozo by email about a new website or redesign.' } },
+  ];
+}
+const { title, description } = Astro.props;
+const { page } = Astro.params;
+const repair = cases.find(({ slug }) => slug === 'tecnicenter')!;
+const email = `mailto:${site.email}?subject=Website%20project&body=Hi%20Jean%2C%0A%0AMy%20business%3A%0ACurrent%20website%20(if%20any)%3A%0AWhat%20I%20would%20like%20to%20improve%3A`;
+---
+<Base title={`${title} · Jean Cardozo`} description={description}>
+  {!page ? <>
+    <section class="hero hero-dark">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow ui">{title}</p>
+          <h1>Make it easy for customers to <em>request a quote</em></h1>
+          <p class="lede">I build clear, mobile-friendly websites for businesses that already sell and want a better way to turn visits into inquiries.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="/en/contact/">Discuss your project</a>
+            <a class="btn btn-ghost" href="/en/work/tecni-center/">See a real project</a>
+          </div>
+          <p class="who">Work directly with me, remotely from Colombia.</p>
+        </div>
+        <figure class="hero-shots">
+          <a href="/en/work/tecni-center/"><img src={repair.shot} width="1280" height="800" alt="Tecni Center’s website with its repair inquiry form" /></a>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <div class="wrap prose">
+        <h2>A focused first website</h2>
+        <p>One page, one clear way to get in touch, and the technical foundations for search. If you need a store, more pages, or an integration, we can scope that separately.</p>
+        <p><a href="/en/website-design/">See what’s included</a></p>
+      </div>
+    </section>
+  </> : <section class="hero">
+    <div class="wrap prose">
+      <p class="crumb ui"><a href="/en/">Home</a></p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      {page === 'website-design' && <>
+        <h2>What you get</h2>
+        <ul>
+          <li>One mobile-friendly page explaining your services and where you work.</li>
+          <li>One primary inquiry path, such as email or WhatsApp, depending on how you already handle inquiries.</li>
+          <li>Technical SEO foundations, including page metadata and a sitemap.</li>
+        </ul>
+        <h2>How we start</h2>
+        <p>Tell me about your business and what you want customers to do. I’ll confirm the scope, price, currency, payment method, and delivery date in writing. The delivery window starts once I receive the agreed materials and deposit.</p>
+        <p>Domain and hosting costs, copywriting, additional pages, stores, and automation are quoted separately. Search rankings and sales are not guaranteed.</p>
+        <p><a href="/en/work/tecni-center/">See how this worked for Tecni Center</a></p>
+      </>}
+      {page === 'work/tecni-center' && <>
+        <figure><img src={repair.shot} width="1280" height="800" alt="The Tecni Center website and its interactive repair form" /></figure>
+        <h2>The challenge</h2>
+        <p>Tecni Center, a TV and audio repair shop in Ibagué, Colombia, already had a Google listing with reviews, but no website to explain its services or guide people through a repair inquiry.</p>
+        <h2>What I built</h2>
+        <p>Customers choose their device, brand and fault. The site prepares a WhatsApp message with those details so the shop receives a more useful inquiry. People can also call directly from mobile.</p>
+        <h2>What was measured</h2>
+        <p>The site scored {repair.lighthouse.perf}/100 for performance in a simulated mobile Lighthouse test on November 23, 2026. This is a lab result, not a measurement of customer volume or sales.</p>
+        <p><a href={repair.url}>View the live website (Spanish)</a></p>
+      </>}
+      {page === 'contact' && <p>Share your business name, your current site if you have one, and the inquiry you want customers to make. I’ll reply directly so we can decide whether the project is a fit.</p>}
+      <div class="hero-cta">
+        <a class="btn btn-gold" href={page === 'contact' ? email : '/en/contact/'}>{page === 'contact' ? 'Email Jean about your project' : 'Discuss your project'}</a>
+      </div>
+      {page === 'contact' && <p class="ui">{site.email}</p>}
+    </div>
+  </section>}
+</Base>

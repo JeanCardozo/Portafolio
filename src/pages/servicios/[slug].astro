@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import ChatDemo from '../../components/ChatDemo.astro';
 import { services } from '../../data/services';
-import { site, waLink } from '../../data/site';
+import { offer, site, waLink } from '../../data/site';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
+const isWebsite = s.slug === 'paginas-web-ibague';
 const usd = (n: number) => n.toLocaleString('es-CO');
 const base = Astro.site!.href.replace(/\/$/, '');
 const schema = [
@@ -44,9 +45,9 @@ const schema = [
       <p class="lede">{s.intro}</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href={waLink(s.wa)} data-track="wa_service">Cotizar por WhatsApp</a>
-        <a class="btn btn-ghost" href="/#cotizador">Usar el cotizador</a>
+        <a class="btn btn-ghost" href={isWebsite ? '/#servicios' : '/#cotizador'}>{isWebsite ? 'Ver qué incluye el paquete' : 'Usar el cotizador'}</a>
       </div>
-      <p class="who ui">Desde USD {usd(s.from)} · {s.timeline}</p>
+      <p class="who ui">{isWebsite ? `Paquete en Colombia: $${usd(offer.cop)} COP · ${offer.days} días hábiles` : `Desde USD ${usd(s.from)} · ${s.timeline}`}</p>
     </div>
   </section>
 

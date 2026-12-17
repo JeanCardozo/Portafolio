@@ -7,8 +7,8 @@ import { ids, personNode } from '../data/schema';
 const usd = (n: number) => n.toLocaleString('es-CO');
 const weeks = (d: [number, number]) => (d[1] <= 15 ? `${d[0]} a ${d[1]} días hábiles` : `${Math.round(d[0] / 5)} a ${Math.round(d[1] / 5)} semanas`);
 const copFmt = offer.cop.toLocaleString('es-CO');
-const title = 'Sitios web para conectar con clientes por WhatsApp · JeanCRG';
-const description = 'Desarrollador full-stack en Ibagué. Sitios web con SEO local, tiendas, asistentes de WhatsApp con IA y software a la medida. 50+ clientes nuevos en dos casos.';
+const title = 'Diseño web para negocios de servicios · Jean Cardozo';
+const description = 'Diseño páginas web para negocios de servicios que quieren recibir más consultas. Atención directa desde Colombia, con proyectos locales e internacionales.';
 const base = Astro.site!.href.replace(/\/$/, '');
 const schema = [
   {
@@ -51,18 +51,14 @@ const schema = [
   <section class="hero hero-dark">
     <div class="wrap hero-grid">
       <div>
-        <h1>{offer.name}: ${copFmt} COP, listo en {offer.days} días hábiles.</h1>
-        <p class="lede">Mis dos últimos sitios, Tecni Center y La Tertulia, sumaron más de 50 clientes nuevos en sus primeras semanas en línea. Para tu negocio construyo una página rápida con SEO local y contacto directo por WhatsApp. Los resultados dependen de cada negocio. Precio cerrado: {offer.upfront}% para empezar y {100 - offer.upfront}% al entregar. El plazo corre desde que tengo tus textos, fotos y el anticipo.</p>
+        <p class="eyebrow ui">Diseño web para negocios de servicios</p>
+        <h1>Una web que hace fácil <em>pedirte una cotización</em></h1>
+        <p class="lede">Si tu negocio ya vende, pero tus clientes tienen que buscar entre redes y mensajes para saber qué ofreces, te ayudo a reunirlo en una página clara con contacto directo.</p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href={waLink(`Hola Jean, quiero el ${offer.name.toLowerCase()} por $${copFmt} COP en ${offer.days} días hábiles. Mi negocio es:`)} data-track="wa_hero">Quiero mi sitio por WhatsApp</a>
+          <a class="btn btn-gold" href={waLink('Hola Jean, quiero revisar si el paquete web encaja con mi negocio.')} data-track="wa_hero">Consultar por WhatsApp</a>
           <a class="btn btn-ghost" href="#casos">Ver trabajos reales</a>
         </div>
-        <p class="who">Soy Jean Cardozo, desarrollador full-stack en Ibagué (reunión presencial en la ciudad o videollamada en el resto de Colombia). ¿Tu problema es otro? Una tienda, un asistente de IA, un sistema a la medida: <a href="#cotizador">calcula tu presupuesto</a> o cuéntamelo, y en la primera conversación te digo si puedo resolverlo y cómo.</p>
-        <ul class="hero-proof ui" aria-label="Por qué confiar">
-          <li><b>50+ clientes nuevos</b> en las primeras semanas de dos negocios de Ibagué (<a href="/casos/tecnicenter/">Tecni Center</a> y <a href="/casos/la-tertulia/">La Tertulia</a>)</li>
-          <li><b>Lighthouse 98 y 97</b> de rendimiento en esos sitios, medido el 23 de nov de 2026</li>
-          <li><b>Todo a tu nombre</b> y 30 días de garantía (<a href="/como-trabajo/">cómo trabajo</a>)</li>
-        </ul>
+        <p class="who"><a href="#servicios">Paquete en Colombia: ${copFmt} COP · {offer.days} días hábiles</a><br />Trabajo directamente contigo desde Colombia, también en remoto para otros países.</p>
       </div>
       <figure class="hero-shots" aria-label="Sitios publicados">
         <a href="/casos/tecnicenter/"><img src="/casos/tecnicenter-desktop.jpg" width="1280" height="800" alt="Sitio de Tecni Center, taller de TV en Ibagué" loading="lazy" /></a>
@@ -71,48 +67,15 @@ const schema = [
     </div>
   </section>
 
-  <section class="numbers" aria-label="Resultados en números">
-    <div class="wrap facts">
-      <div><b>50+</b><span>clientes nuevos en las primeras semanas de dos negocios de Ibagué</span><small>Verificado por mí con los dueños</small></div>
-      <div><b>97 a 100</b><span>puntaje de rendimiento en Lighthouse de los sitios publicados</span><small>Medido el 23 de nov de 2026, perfil móvil</small></div>
-      <div><b>900</b><span>usuarios simultáneos soportó un microservicio de exámenes que desarrollé</span><small>TurriSystem, 2025</small></div>
-      <div><b>30 días</b><span>de garantía para corregir errores sin costo</span><small>Queda en la propuesta</small></div>
-    </div>
-  </section>
-
-  <section class="sec-alt" id="problemas">
-    <div class="wrap">
-      <h2>Los problemas que resuelvo, con números</h2>
-      <ul class="demand">
-        <li>
-          <h3>No te encuentran en Google</h3>
-          <p>Tecni Center tenía 5,0 de calificación y 25 reseñas, pero ningún sitio a dónde llevar a quien lo buscaba. Hoy tiene una web con SEO local, Lighthouse de 98 y un botón directo a WhatsApp. <a href="/casos/tecnicenter/">Ver el caso</a>.</p>
-        </li>
-        <li>
-          <h3>Te escriben por WhatsApp y nadie vuelve a responder</h3>
-          <p>Según <a href="https://chately.co/blog/crm-whatsapp-colombia" rel="noopener">Chately</a>, el 87% de las mipymes colombianas vende por WhatsApp y solo el 25% tiene herramientas de gestión. Un asistente con IA responde, toma datos y pasa a una persona. <a href="/servicios/asistente-whatsapp-ia/">Ver la demo</a>.</p>
-        </li>
-        <li>
-          <h3>Quieres vender en línea</h3>
-          <p>El comercio electrónico en Colombia creció 22,2% en transacciones en el primer trimestre de 2026, según la <a href="https://ccce.org.co/" rel="noopener">Cámara Colombiana de Comercio Electrónico</a>. La Tertulia recibe pedidos con carrito, domicilio con mapa y un panel que el dueño edita solo. <a href="/casos/la-tertulia/">Ver el caso</a>.</p>
-        </li>
-        <li>
-          <h3>Tu proceso vive en Excel, mensajes y llamadas</h3>
-          <p>Software a la medida: apps, paneles e integraciones. Un microservicio mío soportó 900 usuarios simultáneos, y hoy construyo Fresko, una plataforma con cuatro niveles de acceso y datos separados por conjunto. <a href="/servicios/software-a-la-medida/">Ver cómo trabajo el software</a>.</p>
-        </li>
-        <li>
-          <h3>Quieres integrar IA sin experimentos</h3>
-          <p>En <a href="https://investors.upwork.com/news-releases/news-release-details/upworks-demand-skills-2026-demand-top-ai-skills-more-doubles-ai" rel="noopener">Upwork</a>, la demanda por integrar IA en software creció 178% en el último año medido. Conecto WhatsApp, n8n y modelos de IA con tus datos, con tope de uso y salida a una persona.</p>
-        </li>
-      </ul>
-      <p class="problem-close"><strong>¿Tu problema no está en la lista?</strong> Cuéntamelo. En la primera conversación te digo si puedo resolverlo, cómo y cuánto, o si no soy la persona indicada y quién sí.</p>
-    </div>
-  </section>
-
   <section id="servicios">
     <div class="wrap">
-      <h2>Elige el tamaño de tu solución</h2>
-      <p class="lede">Empiezas por lo que tu negocio necesita hoy. Todo se puede ampliar después sin rehacer nada.</p>
+      <h2>Qué incluye el paquete web</h2>
+      <p class="lede">Una página adaptada a móvil, un canal principal de contacto y SEO técnico inicial: títulos, descripción y sitemap.</p>
+      <p><strong>${copFmt} COP en Colombia</strong>, con el precio confirmado por escrito: {offer.upfront}% al iniciar y el resto al entregar. El plazo de {offer.days} días hábiles empieza al recibir textos, fotos y anticipo.</p>
+      <p>Dominio, hosting, creación de contenido, tiendas y automatizaciones se cotizan aparte si los necesitas. Para proyectos internacionales, confirmo moneda, alcance y forma de pago en la propuesta.</p>
+      <p><a href="/como-trabajo/">Ver el proceso, la propiedad del sitio y la garantía de 30 días</a></p>
+      <details class="secondary-offers">
+        <summary>Otros servicios y precios de referencia</summary>
       <div class="tier-list">
         {tiers.map((t) => (
           <div class="tier">
@@ -132,7 +95,7 @@ const schema = [
         {services.map((x) => <li><a href={`/servicios/${x.slug}/`}>{x.name}: detalle, preguntas y precios</a></li>)}
       </ul>
       <p class="fx ui">Pesos calculados con la TRM oficial del Banco de la República vigente desde el {trm.date}: {usd(trm.cop)} COP por dólar. Pagas en pesos al cambio del día.</p>
-      <div class="ladder">Cada sitio se entrega con una idea de <strong>siguiente paso</strong>: primero te encuentran, después te atienden solos por WhatsApp, y un plan mensual lo mantiene funcionando.</div>
+      </details>
     </div>
   </section>
 
@@ -156,7 +119,7 @@ const schema = [
           <dl>
             <div><dt>Problema</dt><dd>El taller salía en Google con 5,0 de calificación, pero no tenía sitio web: nadie a quien llevar, ni contacto directo, ni medición.</dd></div>
             <div><dt>Decisión</dt><dd>Un sitio estático rápido cuyo centro es una orden de servicio interactiva: el cliente elige equipo, marca y falla, y el mensaje de WhatsApp se escribe solo. Datos estructurados del negocio, preguntas frecuentes, sitemap y analítica con consentimiento.</dd></div>
-            <div><dt>Qué quedó</dt><dd>Sitio en línea de 43 KB en la página de inicio, con botones de llamada y WhatsApp fijos en móvil. Entre este sitio y el de La Tertulia llegaron más de 50 clientes nuevos en las primeras semanas de operación digital.</dd></div>
+            <div><dt>Qué quedó</dt><dd>Los clientes pueden describir la falla y enviar una solicitud por WhatsApp sin escribir desde cero. El sitio obtuvo 98 en rendimiento en una prueba Lighthouse móvil.</dd></div>
           </dl>
         </div>
       </article>
@@ -177,7 +140,7 @@ const schema = [
           <dl>
             <div><dt>Problema</dt><dd>La carta cambia cada día y los pedidos llegaban por mensajes sueltos, sin un lugar donde el cliente arme su pedido ni donde el dueño actualice precios.</dd></div>
             <div><dt>Decisión</dt><dd>Un sitio donde el cliente arma el carrito, elige recogida o domicilio con mapa y envía el pedido ya escrito por WhatsApp. El dueño edita productos y fotos desde un panel protegido, y los cambios se publican solos.</dd></div>
-            <div><dt>Qué quedó</dt><dd>Sitio en línea que carga en menos de medio segundo desde mi equipo, con datos estructurados de panadería y cafetería, sitemap, políticas legales y cabeceras de seguridad. Entre este sitio y el de TecniCenter llegaron más de 50 clientes nuevos en las primeras semanas de operación digital.</dd></div>
+            <div><dt>Qué quedó</dt><dd>El café recibe pedidos estructurados por WhatsApp y puede actualizar precios y fotos sin depender de mí.</dd></div>
           </dl>
         </div>
       </article>
@@ -250,7 +213,7 @@ const schema = [
           <p id="cop"></p>
           <p id="eta"></p>
           <p id="monthly"></p>
-          <p>Es un rango de referencia. Te doy el precio cerrado después de una llamada corta, sin costo.</p>
+           <p>Este cálculo es para proyectos a medida. Si necesitas una sola página, consulta el <a href="#servicios">paquete web con alcance definido</a>.</p>
         </div>
         <a class="btn btn-gold" id="send" href={waLink('Hola Jean, quiero cotizar.')} data-track="wa_quote">Enviar esta cotización por WhatsApp</a>
       </form>
@@ -262,7 +225,7 @@ const schema = [
       <h2>Lo que suelen preguntar antes de contratar</h2>
       <div class="faq">
         <details><summary>¿Y si lo que necesito no es una página web?</summary><p>Cuéntamelo. Resuelvo tiendas, asistentes de WhatsApp con IA, paneles, integraciones y software a la medida. En la primera conversación te digo si puedo hacerlo, cómo, cuánto y en cuánto tiempo; si no soy la persona indicada, te lo digo también.</p></details>
-        <details><summary>¿Por qué no usar una plantilla de 200 dólares?</summary><p>Puedes hacerlo si solo necesitas existir en internet. Mis sitios están hechos para que te encuentren en tu ciudad y para que cada visita termine en una conversación de WhatsApp contigo. Eso se diseña desde el primer día.</p></details>
+        <details><summary>¿El paquete garantiza aparecer primero en Google?</summary><p>No. La web se entrega con las bases técnicas para que Google pueda descubrirla y con un contacto claro para quien la visite. Las posiciones y las consultas dependen también de la demanda, la competencia y cómo atiendes a tus clientes.</p></details>
         <details><summary>¿De quién es el sitio cuando termine?</summary><p>Tuyo. El dominio, las cuentas y el código quedan a tu nombre, y lo dejamos escrito en la propuesta.</p></details>
         <details><summary>¿Y si la IA le dice algo incorrecto a mi cliente?</summary><p>El asistente solo responde con la información que tú le das, tiene un tope de mensajes por día y, cuando no sabe o el cliente lo pide, avisa a una persona. Revisas las conversaciones en un reporte semanal.</p></details>
         <details><summary>¿Cuánto tarda?</summary><p>Un sitio simple, de 5 a 8 días hábiles. Uno corporativo, de 2 a 3 semanas. Una tienda, de 3 a 5; uno sofisticado, de 5 a 8, y el software a la medida, de 6 a 12 según alcance. El plazo empieza cuando tengo tus textos, fotos y el anticipo. Te doy la fecha por escrito antes de empezar.</p></details>
@@ -285,29 +248,15 @@ const schema = [
   <section class="sec-alt" id="sobre-mi">
     <div class="wrap about">
       <div>
-        <h2>Quién se hace responsable de tu resultado</h2>
-        <p class="ui" style="margin-top:1.2rem"><a class="btn btn-ghost" href="/CV_JeanCardozo.pdf" download>Descargar mi CV (PDF)</a></p>
+        <h2>Trabajas directamente conmigo</h2>
       </div>
       <div>
-        <p>Soy desarrollador full-stack y me hago responsable del resultado, no solo de la entrega: por eso te muestro números medidos y casos reales. Trabajo con React, Next.js, Astro, Node, TypeScript y Supabase, y conecto WhatsApp con IA usando n8n.</p>
-        <p>Antes trabajé en una distribuidora ferretera con más de 100 aliados y en TurriSystem, donde desarrollé un microservicio que soportó 900 usuarios al tiempo. Hoy construyo Fresko con mi socio en NativaSoft y atiendo proyectos propios de sitios y asistentes.</p>
-        <p>Terminé los estudios de Ingeniería de Sistemas; tengo pendiente presentar Saber Pro y recibir el título. Si tu proyecto necesita algo que todavía no he hecho, te lo digo desde la primera llamada.</p>
-        <div class="recruit">
-          <h3>Si revisas mi CV</h3>
-          <p>Este portafolio es el que cito en mi hoja de vida. Aquí está lo que puedes comprobar:</p>
-          <ul>
-            <li>Dos sitios reales en línea con SEO aplicado: <a href="https://tecnicenter.netlify.app" rel="noopener">TecniCenter</a> y <a href="https://la-tertulia-cafe.vercel.app" rel="noopener">La Tertulia</a>.</li>
-            <li>Código de TecniCenter en <a href={`${site.github}/TecniCenter`} rel="noopener">GitHub</a>.</li>
-            <li>Stack: React, Next.js, Astro, Node, TypeScript, PostgreSQL, Supabase, n8n y WhatsApp Cloud API.</li>
-            <li>Disponible para oportunidades de soporte técnico y de aplicaciones en Ibagué o en remoto, además de proyectos de desarrollo web e integraciones.</li>
-          </ul>
-        </div>
-        <p style="margin-top:1.2rem"><a class="ui" href={site.linkedin} rel="me noopener">Ver mi LinkedIn</a> · <a class="ui" href={site.github} rel="me noopener">GitHub</a></p>
+        <p>Soy Jean Cardozo, desarrollador web en Ibagué, Colombia. En la primera conversación revisamos qué vendes y cómo te encuentran hoy tus clientes. Si el paquete encaja, te confirmo por escrito qué voy a entregar, cuánto cuesta y cuándo estará listo.</p>
       </div>
     </div>
   </section>
 
-  <section class="cta-final">
+  <section class="cta-final" id="contacto">
     <div class="wrap">
       <h2>Cuéntame qué problema quieres resolver</h2>
       <p class="lede">Respondo por WhatsApp. En la primera conversación te digo si puedo resolverlo, cómo y cuánto, sin costo.</p>
