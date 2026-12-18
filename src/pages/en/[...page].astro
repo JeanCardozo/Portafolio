@@ -2,25 +2,31 @@
 import Base from '../../layouts/Base.astro';
 import { cases } from '../../data/cases';
 import { offer, site, waLink } from '../../data/site';
+import { articleSchema } from '../../data/schema';
 
 export function getStaticPaths() {
   return [
     { params: { page: undefined }, props: { title: 'Web design for service businesses', description: 'Work directly with Jean Cardozo on a website that makes it easier for customers to request a quote.' } },
-    { params: { page: 'website-design' }, props: { title: 'A website built around inquiries', description: 'A focused website package for established service businesses, available remotely from Colombia.' } },
+    { params: { page: 'website-design' }, props: { title: 'Website design package for service businesses', description: 'A focused website package for established service businesses, available remotely from Colombia.' } },
     { params: { page: 'work/tecni-center' }, props: { title: 'Tecni Center: from Google listing to quote requests', description: 'How a TV repair shop in Colombia made it easier for customers to describe a fault and get in touch.' } },
     { params: { page: 'work/la-tertulia' }, props: { title: 'La Tertulia Café: from chat messages to organized orders', description: 'A café and bakery in Colombia needed an online menu it could update and a simpler way to take WhatsApp orders.' } },
     { params: { page: 'how-i-work' }, props: { title: 'How I work', description: 'Work directly with Jean Cardozo, with a written scope, clear payment terms, and ownership of your website.' } },
+    { params: { page: 'guides/website-or-whatsapp' }, props: { title: 'Do I need a website if customers already use WhatsApp?', description: 'When a website is worth adding to WhatsApp, with two examples and a way to measure whether it helps.' } },
     { params: { page: 'contact' }, props: { title: 'Tell me about your project', description: 'Contact Jean Cardozo by WhatsApp or email about a new website or redesign.' } },
   ];
 }
 const { title, description } = Astro.props;
 const { page } = Astro.params;
+const guideDate = '2026-12-17';
+const schema = page === 'guides/website-or-whatsapp'
+  ? [articleSchema(Astro.site!.origin, { headline: title, description, path: '/en/guides/website-or-whatsapp/', published: guideDate, modified: guideDate, language: 'en' })]
+  : [];
 const repair = cases.find(({ slug }) => slug === 'tecnicenter')!;
 const cafe = cases.find(({ slug }) => slug === 'la-tertulia')!;
 const whatsapp = waLink('Hi Jean, I’d like to talk about a website for my business.');
 const email = `mailto:${site.email}?subject=Website%20project&body=Hi%20Jean%2C%0A%0AMy%20business%3A%0ACurrent%20website%20(if%20any)%3A%0AWhat%20I%20would%20like%20to%20improve%3A`;
 ---
-<Base title={`${title} · Jean Cardozo`} description={description}>
+<Base title={`${title} · Jean Cardozo`} description={description} schema={schema}>
   {!page ? <>
     <section class="hero hero-dark">
       <div class="wrap hero-grid">
@@ -55,6 +61,7 @@ const email = `mailto:${site.email}?subject=Website%20project&body=Hi%20Jean%2C%
         <p>One page, one clear way to get in touch, and the technical foundations for search. If you need a store, more pages, or an integration, we can scope that separately.</p>
         <p><a href="/en/website-design/">See what’s included</a></p>
         <p><a href="/en/how-i-work/">See how the project works</a></p>
+        <p><a href="/en/guides/website-or-whatsapp/">Do you need a website if customers already use WhatsApp?</a></p>
       </div>
     </section>
     <section>
@@ -86,6 +93,25 @@ const email = `mailto:${site.email}?subject=Website%20project&body=Hi%20Jean%2C%
         <details><summary>Who owns the website?</summary><p>You do. I hand over the code and put the domain and accounts in your name, as agreed in the proposal.</p></details>
         <details><summary>Can you build a store or add an integration?</summary><p>Yes. If the project needs a catalog, ordering, more pages, or automation, I’ll quote that scope separately.</p></details>
         <p><a href="/en/how-i-work/">Review the process and warranty</a> · <a href="/en/#work">See completed projects</a></p>
+        <p><a href="/en/guides/website-or-whatsapp/">Find out when a website is worth adding to WhatsApp</a>.</p>
+      </>}
+      {page === 'guides/website-or-whatsapp' && <>
+        <p class="meta ui">By Jean Cardozo · <time datetime={guideDate}>December 17, 2026</time></p>
+        <p>If referrals keep you busy and customers can already get what they need through WhatsApp, a website can wait. It becomes useful when people cannot find what you offer or when you have to ask the same questions before you can give a quote. The site explains the service and prepares the inquiry; you still reply in WhatsApp.</p>
+        <h2>Two businesses, two different messages</h2>
+        <h3>Tecni Center: a repair inquiry</h3>
+        <p>The repair shop already had a Google listing. Its website lets customers select their device, brand, and fault. That information goes into the WhatsApp message, and customers can still call if they prefer. <a href="/en/work/tecni-center/">See the repair inquiry in the Tecni Center case study</a>.</p>
+        <h3>La Tertulia Café: an order</h3>
+        <p>Customers put items in a cart, choose pickup or delivery, and send the order through WhatsApp. The owner can update the menu without asking a developer. <a href="/en/work/la-tertulia/">See the catalog and ordering flow in the La Tertulia Café case study</a>.</p>
+        <p>These examples show what each message contains. They do not measure growth in customers or sales.</p>
+        <h2>How to decide before you spend</h2>
+        <ol>
+          <li>Review ten recent inquiries. Write down the details you had to ask for again.</li>
+          <li>Choose one action: request a quote, book a visit, or place an order. Ask only for the details you need to respond.</li>
+          <li>Try it on a phone. Check that the service is clear, visitors can edit their message, and there is another way to reach you.</li>
+          <li>For two weeks after launch, count how many inquiries include enough information and how many become quotes or orders. If possible, compare with a similar earlier period and note changes in demand.</li>
+        </ol>
+        <p>If one page can explain your service and get an inquiry started, <a href="/en/website-design/">see what the website package includes</a>.</p>
       </>}
       {page === 'work/la-tertulia' && <>
         <figure><img src={cafe.shot} width="1280" height="800" alt="La Tertulia Café’s website and online menu" /></figure>

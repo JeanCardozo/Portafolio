@@ -25,8 +25,7 @@ const schema = [
         image: `${base}/og.png`,
         telephone: `+${site.phone}`,
         email: site.email,
-        priceRange: 'USD 280 – 9.000',
-        areaServed: [{ '@type': 'Country', name: 'Colombia' }, { '@type': 'City', name: 'Ibagué' }],
+        areaServed: 'Worldwide',
         address: { '@type': 'PostalAddress', addressLocality: 'Ibagué', addressRegion: 'Tolima', addressCountry: 'CO' },
         founder: { '@id': ids(base).person },
         sameAs: [site.linkedin, site.github, site.youtube],
@@ -36,8 +35,6 @@ const schema = [
           name: 'Servicios',
           itemListElement: services.map((x) => ({
             '@type': 'Offer',
-            priceCurrency: 'USD',
-            price: x.from,
             itemOffered: { '@type': 'Service', name: x.name, url: `${base}/servicios/${x.slug}/` },
           })),
         },
@@ -238,6 +235,7 @@ const schema = [
     <div class="wrap">
       <h2>Guías para decidir con datos</h2>
       <ul class="guide-links">
+        <li><a href="/guias/pagina-web-o-whatsapp/">¿Necesito una página web si ya vendo por WhatsApp?</a><span>Qué resuelve una web y qué conviene dejar en el chat.</span></li>
         <li><a href="/guias/cuanto-cuesta-una-pagina-web-en-colombia/">¿Cuánto cuesta una página web en Colombia en 2026?</a><span>Precios de cinco fuentes públicas, plazos y cómo comparar cotizaciones.</span></li>
         <li><a href="/guias/asistente-whatsapp-ia-para-negocios-colombia/">Asistente de WhatsApp con IA: costos y reglas</a><span>Qué permite Meta desde enero de 2026, cuánto cuesta y qué leyes aplican.</span></li>
         <li><a href="/como-trabajo/">Cómo trabajo y cómo protejo tu proyecto</a><span>Proceso, pagos, garantía y medidas de seguridad.</span></li>

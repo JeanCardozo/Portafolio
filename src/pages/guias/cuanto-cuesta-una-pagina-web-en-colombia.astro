@@ -15,12 +15,12 @@ const faqs = [
   { q: '¿Necesito SEO local si tengo una ficha de Google?', a: 'La ficha de Google Business Profile y el sitio se refuerzan entre sí. Google recomienda mantener actualizada la información del negocio en su perfil y asegurarse de que el contenido importante esté en texto y que los datos estructurados coincidan con lo que se ve en la página.' },
 ];
 const schema = [
-  articleSchema(base, { headline: title, description, path, published: '2026-11-23', modified: '2026-11-23' }),
+  articleSchema(base, { headline: title, description, path, published: '2026-11-23', modified: '2026-12-17' }),
   faqSchema(faqs),
   breadcrumbSchema(base, [{ name: 'Guías', path: '/guias/' }, { name: 'Cuánto cuesta una página web', path }]),
 ];
 ---
-<Doc title="Cuánto cuesta una página web en Colombia (2026) · JeanCRG" description={description} h1="¿Cuánto cuesta una página web en Colombia en 2026?" crumb="Guías" updated="2026-11-23" schema={schema} cta="Hola Jean, leí tu guía de precios de páginas web y quiero cotizar.">
+<Doc title="Cuánto cuesta una página web en Colombia (2026) · JeanCRG" description={description} h1="¿Cuánto cuesta una página web en Colombia en 2026?" crumb="Guías" updated="2026-12-17" schema={schema} cta="Hola Jean, leí tu guía de precios de páginas web y quiero cotizar.">
   <div class="answer">
     <p><strong>Respuesta corta:</strong> en 2026, una landing o web básica cuesta entre <strong>500.000 y 2.500.000 pesos</strong>, una web corporativa entre <strong>1.000.000 y 6.000.000</strong> y una tienda en línea entre <strong>1.800.000 y 12.000.000</strong>. Son los extremos de cinco fuentes públicas consultadas entre el 30 de septiembre y el 23 de noviembre de 2026.</p>
   </div>
@@ -64,7 +64,8 @@ const schema = [
   <p>Pídele a cada proveedor, por escrito: qué incluye, cuántas páginas, plazo con fecha, qué pasa si no te gusta el resultado, qué pagas después del primer año y qué queda a tu nombre. Dos cotizaciones que no responden lo mismo no se comparan solo por precio.</p>
 
   <h2>Mi precio, para que lo compares</h2>
-  <p>Mi oferta principal es un sitio de una página con SEO local que lleva a tus clientes directo a tu WhatsApp: <strong>{cop} pesos</strong> (USD {offer.usd} a la TRM del día), listo en {offer.days} días hábiles, 50% para empezar y 50% al entregar. Dominio, cuentas y código quedan a tu nombre y tienes 30 días para pedir correcciones sin costo. Para una tienda, un asistente de WhatsApp con IA o software a la medida, usa el <a href="/#cotizador">cotizador</a>.</p>
+  <p>Mi <a href="/#servicios">paquete web en Colombia</a> incluye una página, un canal principal de contacto y SEO técnico inicial. El precio publicado es una referencia de <strong>{cop} COP</strong>; confirmo el total en COP por escrito, {offer.upfront}% al iniciar y el resto al entregar. El plazo de {offer.days} días hábiles empieza al recibir textos, fotos y anticipo. Dominio y hosting se cotizan aparte.</p>
+  <p>Si todavía estás comparando opciones, revisa <a href="/guias/pagina-web-o-whatsapp/">cuándo conviene sumar una web a WhatsApp</a>.</p>
   <p>Dos negocios de Ibagué que ya tienen su sitio: <a href="/casos/tecnicenter/">Tecni Center</a> y <a href="/casos/la-tertulia/">La Tertulia Café</a>.</p>
 
   <h2>Preguntas frecuentes</h2>

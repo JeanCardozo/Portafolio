@@ -1,0 +1,35 @@
+---
+import Doc from '../../layouts/Doc.astro';
+import { articleSchema, breadcrumbSchema } from '../../data/schema';
+
+const base = Astro.site!.href.replace(/\/$/, '');
+const path = '/guias/pagina-web-o-whatsapp/';
+const headline = '¿Necesito una página web si ya vendo por WhatsApp?';
+const description = 'Cuándo vale la pena sumar una página web a WhatsApp y qué debería resolver, con ejemplos de Tecni Center y La Tertulia Café.';
+const published = '2026-12-17';
+const schema = [
+  articleSchema(base, { headline, description, path, published, modified: published }),
+  breadcrumbSchema(base, [{ name: 'Guías', path: '/guias/' }, { name: headline, path }]),
+];
+---
+<Doc title={`${headline} · JeanCRG`} description={description} h1={headline} crumb="Guías" updated={published} schema={schema} cta="Hola Jean, leí tu guía sobre web y WhatsApp. Quiero revisar cómo llegan las consultas a mi negocio.">
+  <div class="answer">
+    <p>Si tus clientes llegan por recomendación y WhatsApp ya les permite resolver dudas y comprar, no necesitas una web de inmediato. Vale la pena sumar una cuando la gente no encuentra qué ofreces o cuando repites las mismas preguntas antes de poder cotizar. La página explica el servicio y prepara la solicitud; WhatsApp sigue siendo el lugar donde respondes.</p>
+  </div>
+
+  <h2>Dos negocios, dos mensajes distintos</h2>
+  <h3>Tecni Center: recibir una solicitud de reparación</h3>
+  <p>El taller de Ibagué ya tenía una ficha de Google. En su web, la persona elige el equipo, la marca y la falla. Esos datos aparecen en el mensaje antes de abrir WhatsApp. El taller puede seguir usando su chat habitual y también ofrece la opción de llamar. <a href="/casos/tecnicenter/">Ver la orden de servicio de Tecni Center</a>.</p>
+  <h3>La Tertulia Café: recibir un pedido</h3>
+  <p>El café necesitaba un catálogo que su dueño pudiera actualizar. El cliente arma el carrito, elige recogida o domicilio y envía por WhatsApp los productos, las cantidades y la modalidad de entrega. <a href="/casos/la-tertulia/">Ver el catálogo y el pedido de La Tertulia</a>.</p>
+  <p>Los ejemplos muestran qué información llega con cada mensaje. No miden un aumento de clientes o ventas.</p>
+
+  <h2>Cómo decidir antes de invertir</h2>
+  <ol>
+    <li>Revisa diez consultas recientes. Anota qué información faltaba y qué pregunta tuviste que repetir.</li>
+    <li>Elige un solo recorrido: pedir una cotización, reservar una visita o hacer un pedido. Pide solo lo que necesitas para poder responder.</li>
+    <li>Pruébalo desde un celular: comprueba que se entiende el servicio, se puede corregir el mensaje y hay una alternativa si la persona no usa WhatsApp.</li>
+    <li>Después de publicar, registra durante dos semanas cuántas solicitudes llegan con datos suficientes y cuántas avanzan a una cotización o pedido. Si puedes, compáralas con un período previo similar y anota cambios de demanda.</li>
+  </ol>
+  <p>Si una página explica tu servicio y resuelve ese primer paso, revisa <a href="/#servicios">qué incluye mi paquete web</a>. Si el problema está en el catálogo, el inventario o la atención, conviene definir ese flujo antes de cotizar.</p>
+</Doc>

@@ -15,12 +15,12 @@ export const breadcrumbSchema = (base: string, items: { name: string; path: stri
   itemListElement: [{ name: 'Inicio', path: '/' }, ...items].map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: `${base}${it.path}` })),
 });
 
-export const articleSchema = (base: string, a: { headline: string; description: string; path: string; published: string; modified: string }) => ({
+export const articleSchema = (base: string, a: { headline: string; description: string; path: string; published: string; modified: string; language?: 'es-CO' | 'en' }) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: a.headline,
   description: a.description,
-  inLanguage: 'es-CO',
+  inLanguage: a.language ?? 'es-CO',
   datePublished: a.published,
   dateModified: a.modified,
   mainEntityOfPage: `${base}${a.path}`,
